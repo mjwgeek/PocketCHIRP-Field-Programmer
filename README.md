@@ -46,6 +46,10 @@ The reference hardware is the **Freenove ESP32-S3-WROOM N16R8** (16 MB flash, 8 
 
 #### USB_OTG solder jumper
 
+![Front and back of ESP32-S3-N16R8 dual USB-C development board, showing the COM and USB ports and the rear USB_OTG solder pads](docs/images/esp32-s3-n16r8-dual-usb-c.webp)
+
+*Example board (front on left, back on right). The rear view shows the COM and USB port labels at the bottom and the two USB_OTG solder pads just above the USB connector. This is an example board layout, not a guarantee that every ESP32-S3-N16R8 board is wired identically.*
+
 Many inexpensive dual-USB-C ESP32-S3 boards have two exposed solder pads marked `USB_OTG` on the back, near the native USB connector. Some boards ship with OTG host power already enabled; others require these pads to be bridged with solder.
 
 1. Check the exact board's documentation and verify that the jumper is intended to enable USB host VBUS.
