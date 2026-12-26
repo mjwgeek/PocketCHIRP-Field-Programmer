@@ -36,7 +36,26 @@ See [development history](docs/CHANGELOG.md) for earlier versions. v0.2.10 is a 
 
 ## Hardware and connections
 
-Use an ESP32-S3 dev board with separate UART/download and native USB/OTG connections, 16 MB flash, and suitable 8 MB PSRAM.
+### Choosing the correct ESP32-S3 board
+
+The reference hardware is the **Freenove ESP32-S3-WROOM N16R8** (16 MB flash, 8 MB PSRAM). Equivalent boards must meet all of these requirements:
+
+- ESP32-S3-N16R8 module, not a standard ESP32, ESP32-C3 or a smaller flash variant.
+- **Two USB-C ports:** a UART/download port (often marked COM or UART) and a native USB port (often marked USB or OTG).
+- Native USB OTG **host** operation with a suitable 5 V VBUS supply for the radio programming cable. Two USB-C connectors alone do not guarantee host support.
+
+#### USB_OTG solder jumper
+
+Many inexpensive dual-USB-C ESP32-S3 boards have two exposed solder pads marked `USB_OTG` on the back, near the native USB connector. Some boards ship with OTG host power already enabled; others require these pads to be bridged with solder.
+
+1. Check the exact board's documentation and verify that the jumper is intended to enable USB host VBUS.
+2. Disconnect all USB cables, batteries and other power before soldering.
+3. If required by that board, bridge only the two designated USB_OTG pads with a small amount of solder. Do not bridge unrelated pads or bypass protection circuitry.
+4. Inspect for shorts and verify the native USB port provides the correct host VBUS before attaching a radio cable. Do not connect the native port to a computer while it is sourcing host power.
+
+Use the COM/UART USB-C port for flashing and logs, and the USB/OTG USB-C port with a host adapter for the radio programming cable. If the board cannot safely supply host VBUS, use a properly isolated external host power arrangement as described below. Board revisions vary; do not assume every jumper has the same electrical function.
+
+### Wiring and connections
 
 | ESP32-S3 / supply | Connection |
 | --- | --- |
