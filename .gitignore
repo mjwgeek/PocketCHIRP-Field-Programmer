@@ -1,0 +1,11 @@
+/build/
+/managed_components/
+/sdkconfig
+/sdkconfig.old
+/.vscode/
+/.idea/
+*.bin
+*.elf
+*.map
+*.pyc
+__pycache__/

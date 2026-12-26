@@ -1,0 +1,35 @@
+name: Field Programmer firmware
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify hardware switch logic
+        run: python3 tests/test_switch_safety.py
+      - name: Build ESP32-S3 with ESP-IDF 6.1
+        run: |
+          docker run --rm -v "$PWD:/project" -w /project -e IDF_GIT_SAFE_DIR=/project espressif/idf:v6.1 bash -c 'idf.py set-target esp32s3 && idf.py build && idf.py merge-bin -f raw'
+      - name: Collect firmware and manifest
+        run: |
+          version=$(sed -n 's/^#define PC_FIELD_FIRMWARE_VERSION "\([^"]*\)"$/\1/p' main/bridge_protocol.h)
+          test -n "$version"
+          mkdir -p artifacts
+          cp build/pocketchirp_field_programmer.bin "artifacts/PocketCHIRP-Field-Programmer-v${version}-APP.bin"
+          cp build/merged-binary.bin "artifacts/PocketCHIRP-Field-Programmer-v${version}-FACTORY.bin"
+          cp build/flasher_args.json artifacts/
+          cp dependencies.lock artifacts/
+          (cd artifacts && sha256sum *.bin > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PocketCHIRP-Field-Programmer-esp32s3
+          path: artifacts/
+          if-no-files-found: error

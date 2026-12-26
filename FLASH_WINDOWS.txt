@@ -1,0 +1,15 @@
+PocketCHIRP Field Programmer v0.2.10 - Windows quick start
+
+1. Install ESP-IDF 6.1 (Espressif IDF Installer).
+2. Open an ESP-IDF PowerShell.
+3. cd into this project (the directory containing CMakeLists.txt).
+4. idf.py set-target esp32s3
+5. idf.py build
+6. Find the Freenove UART/download COM port in Device Manager.
+7. idf.py -p COMx flash monitor
+
+Use the native/OTG USB port as the host connection to the radio cable.
+Keep GPIO4 and GPIO5 switches released during boot and USB attachment.
+If automatic flashing fails: hold BOOT, tap RESET, release BOOT, then flash again.
+Use the full idf.py flash operation for initial installation; do not flash the
+raw application binary at address zero. See README.md for hardware limitations.
